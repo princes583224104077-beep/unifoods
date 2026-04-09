@@ -1,0 +1,14 @@
+node_modules/
+.env
+*.log
+.DS_Store
+dist/
+build/
+.vscode/
+
+# Sub-projects
+unifoods-app/node_modules/
+unifoods-app/dist/
+unifoods-app/build/
+unifoods-backend/node_modules/
+unifoods-backend/.env

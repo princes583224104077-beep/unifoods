@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>UNIFOODS | Next-Gen Delivery</title>
+  
+  <!-- Modern Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    /* =========================================================================
+       HIGH-TECH NEUMORPHIC / GLASSMORPHIC DESIGN SYSTEM
+       ========================================================================= */
+    :root {
+      --bg-dark: #0a0a0c;
+      --bg-panel: rgba(22, 22, 26, 0.6);
+      --glass-border: rgba(255, 255, 255, 0.08);
+      
+      --neon-orange: #FF4D00;
+      --neon-red: #E60039;
+      --neon-glow: rgba(255, 77, 0, 0.4);
+      --gradient-primary: linear-gradient(135deg, var(--neon-orange), var(--neon-red));
+      
+      --text-main: #FFFFFF;
+      --text-muted: #8A8B95;
+      
+      --font-display: 'Space Grotesk', sans-serif;
+      --font-body: 'Outfit', sans-serif;
+      
+      --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.5);
+      --shadow-neon: 0 0 20px var(--neon-glow);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    /* Custom Webkit Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-dark); }
+    ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.2); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--neon-orange); }
+
+    /* Layout Utilities */
+    .container { max-width: 1440px; margin: 0 auto; padding: 0 2rem; }
+    .glass-panel {
+      background: var(--bg-panel);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+    }
+
+    /* ================= NAVBAR ================= */
+    .navbar {
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+      padding: 1rem 0;
+      background: rgba(10, 10, 12, 0.7);
+      backdrop-filter: blur(24px);
+      border-bottom: 1px solid var(--glass-border);
+    }
+    .nav-content { display: flex; justify-content: space-between; align-items: center; }
+    
+    .logo {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: #fff;
+      text-decoration: none;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .logo span { background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    
+    .nav-links { display: flex; gap: 2rem; align-items: center; }
+    .nav-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+    .nav-link:hover { color: #fff; text-shadow: var(--shadow-neon); }
+    .nav-link::after {
+      content: ''; position: absolute; bottom: -6px; left: 50%; width: 0; height: 2px;
+      background: var(--gradient-primary);
+      transition: all 0.3s ease; transform: translateX(-50%); box-shadow: var(--shadow-neon);
+    }
+    .nav-link:hover::after { width: 100%; }
+
+    .btn-neon {
+      background: transparent;
+      border: 1px solid rgba(255, 77, 0, 0.5);
+      color: #fff;
+      padding: 0.6rem 1.5rem;
+      border-radius: 50px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    }
+    .btn-neon::before {
+      content: ''; position: absolute; top: 0; left: 0; width: 0%; height: 100%;
+      background: var(--gradient-primary); z-index: -1; transition: all 0.3s ease;
+    }
+    .btn-neon:hover::before { width: 100%; }
+    .btn-neon:hover { border-color: transparent; box-shadow: var(--shadow-neon); transform: translateY(-2px); }
+
+    /* ================= HERO SECTION ================= */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      padding-top: 5rem;
+      text-align: center;
+      overflow: hidden;
+    }
+    /* Dynamic Grid Background */
+    .hero-grid {
+      position: absolute; width: 200vw; height: 200vh; top: -50%; left: -50%;
+      background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      transform: perspective(500px) rotateX(60deg) translateY(-100px) translateZ(-200px);
+      animation: gridMove 20s linear infinite;
+      z-index: -2;
+    }
+    @keyframes gridMove { 0% { background-position: 0 0; } 100% { background-position: 0 40px; } }
+    
+    /* Glowing Orbs */
+    .orb { position: absolute; border-radius: 50%; filter: blur(80px); z-index: -1; opacity: 0.4; }
+    .orb-1 { top: 20%; left: 20%; width: 400px; height: 400px; background: var(--neon-orange); }
+    .orb-2 { bottom: 10%; right: 20%; width: 500px; height: 500px; background: var(--neon-red); }
+
+    .hero-content {
+      max-width: 900px; padding: 3rem;
+      background: rgba(10, 10, 12, 0.4);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 30px;
+      box-shadow: inset 0 0 40px rgba(255,255,255,0.02);
+      transform: translateY(20px); opacity: 0;
+      animation: fadeInUp 1s forwards cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s;
+    }
+    @keyframes fadeInUp { to { transform: translateY(0); opacity: 1; } }
+
+    .hero-badge {
+      display: inline-block; padding: 0.5rem 1.2rem; margin-bottom: 1.5rem;
+      border-radius: 50px; background: rgba(255, 77, 0, 0.1); border: 1px solid rgba(255, 77, 0, 0.3);
+      color: var(--neon-orange); font-size: 0.85rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+      box-shadow: 0 0 15px rgba(255, 77, 0, 0.15);
+    }
+
+    .hero-title {
+      font-family: var(--font-display); font-size: 5rem; font-weight: 900; line-height: 1.1; margin-bottom: 2rem;
+      letter-spacing: -2px; text-shadow: 0 10px 30px rgba(0,0,0,0.8);
+    }
+    .hero-title span {
+      background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      position: relative; display: inline-block;
+    }
+
+    /* Search Bar Tech Style */
+    .search-bar {
+      display: flex; align-items: center; gap: 1rem;
+      background: rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.1);
+      padding: 0.5rem 0.5rem 0.5rem 1.5rem; border-radius: 50px;
+      width: 100%; max-width: 600px; margin: 0 auto;
+      transition: all 0.3s;
+    }
+    .search-bar:focus-within { border-color: var(--neon-orange); box-shadow: 0 0 20px rgba(255, 77, 0, 0.2); }
+    .search-bar input {
+      flex: 1; background: transparent; border: none; color: white;
+      font-family: var(--font-body); font-size: 1.1rem; outline: none;
+    }
+    .search-btn {
+      background: var(--gradient-primary); border: none;
+      width: 50px; height: 50px; border-radius: 50%; color: white; font-size: 1.2rem;
+      cursor: pointer; transition: all 0.3s;
+    }
+    .search-btn:hover { transform: scale(1.05); box-shadow: var(--shadow-neon); }
+
+    /* ================= CATEGORIES ================= */
+    .section-header {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-top: 6rem; margin-bottom: 3rem;
+      border-bottom: 1px solid var(--glass-border); padding-bottom: 1rem;
+    }
+    .section-title {
+      font-family: var(--font-display); font-size: 2.5rem; font-weight: 700;
+      color: #fff; letter-spacing: -1px; display: flex; align-items: center; gap: 1rem;
+    }
+    .section-title i { color: var(--neon-orange); font-size: 2rem; }
+
+    .category-slider {
+      display: flex; gap: 1rem; overflow-x: auto; padding-bottom: 1.5rem; margin-bottom: 3rem;
+      mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, black 1%, black 99%, transparent);
+    }
+    
+    .cat-chip {
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
+      padding: 0.8rem 1.8rem; border-radius: 14px;
+      color: var(--text-muted); font-family: var(--font-display); font-weight: 500; font-size: 0.9rem;
+      cursor: pointer; white-space: nowrap; transition: all 0.3s;
+      display: flex; align-items: center; gap: 0.6rem;
+    }
+    .cat-chip:hover {
+      background: rgba(255,255,255,0.08); color: white; transform: translateY(-2px);
+    }
+    .cat-chip.active {
+      background: var(--gradient-primary); color: white; border-color: transparent;
+      box-shadow: var(--shadow-neon); font-weight: 700;
+    }
+    .cat-count {
+      background: rgba(0,0,0,0.3); padding: 2px 8px; border-radius: 8px; font-size: 0.75rem;
+    }
+
+    /* ================= 3D DISH GRID ================= */
+    .menu-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 2.5rem;
+      margin-bottom: 6rem; perspective: 1000px;
+    }
+
+    .dish-card {
+      background: rgba(20, 20, 24, 0.4);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 24px;
+      overflow: hidden;
+      position: relative;
+      transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+      transform-style: preserve-3d;
+      cursor: pointer;
+    }
+    .dish-card::before {
+      content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
+      background: linear-gradient(to right, transparent, rgba(255,255,255,0.05), transparent);
+      transform: skewX(-20deg); transition: 0.5s; z-index: 2; pointer-events: none;
+    }
+    .dish-card:hover::before { left: 150%; }
+    .dish-card:hover {
+      transform: translateY(-10px) rotateX(5deg) scale(1.02);
+      border-color: rgba(255, 77, 0, 0.3);
+      box-shadow: 0 30px 50px rgba(0,0,0,0.6), 0 0 30px rgba(255, 77, 0, 0.1);
+      background: rgba(26, 26, 30, 0.8);
+    }
+
+    .dish-img-wrap { position: relative; width: 100%; height: 220px; overflow: hidden; }
+    .dish-img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.7s ease; filter: brightness(0.9) contrast(1.1);
+    }
+    .dish-card:hover .dish-img { transform: scale(1.1); filter: brightness(1); }
+    
+    .dish-overlay {
+      position: absolute; bottom: 0; left: 0; width: 100%; height: 50%;
+      background: linear-gradient(to top, rgba(20,20,24,1), transparent);
+    }
+    
+    .dish-cuisine-tag {
+      position: absolute; top: 1rem; right: 1rem;
+      background: rgba(0,0,0,0.6); backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.1); padding: 0.4rem 0.8rem; border-radius: 12px;
+      font-family: var(--font-display); font-size: 0.7rem; font-weight: 700;
+      color: var(--neon-orange); letter-spacing: 1px; text-transform: uppercase;
+    }
+
+    .dish-body { padding: 1.5rem; position: relative; z-index: 3; }
+    .dish-name {
+      font-size: 1.25rem; font-weight: 700; color: #fff; margin-bottom: 1rem;
+      line-height: 1.3; font-family: var(--font-display);
+    }
+    
+    .dish-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.05);
+    }
+    .dish-price {
+      font-size: 1.5rem; font-weight: 900; color: #fff;
+      font-family: var(--font-display); display: flex; align-items: baseline; gap: 2px;
+    }
+    .dish-price span { font-size: 0.9rem; color: var(--neon-orange); }
+
+    .btn-buy {
+      background: transparent; border: 1px solid rgba(255,255,255,0.2);
+      color: #fff; padding: 0.5rem 1rem; border-radius: 12px;
+      font-weight: 700; font-family: var(--font-display); cursor: pointer; transition: all 0.3s;
+    }
+    .dish-card:hover .btn-buy { background: var(--gradient-primary); border-color: transparent; box-shadow: var(--shadow-neon); }
+
+    /* ================= AI MODULE ================= */
+    .cyber-ai-bubble {
+      position: fixed; bottom: 40px; right: 40px;
+      width: 65px; height: 65px; border-radius: 16px;
+      background: rgba(20,20,24,0.8); backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 77, 0, 0.5);
+      display: flex; justify-content: center; align-items: center;
+      font-size: 1.8rem; color: var(--neon-orange); cursor: pointer; z-index: 2000;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5), inset 0 0 15px rgba(255, 77, 0, 0.2);
+      transition: all 0.3s; overflow: hidden;
+    }
+    .cyber-ai-bubble::before {
+      content: ''; position: absolute; inset: 0; background: var(--gradient-primary); opacity: 0; transition: 0.3s; z-index: -1;
+    }
+    .cyber-ai-bubble:hover { transform: translateY(-5px); border-color: transparent; color: white; }
+    .cyber-ai-bubble:hover::before { opacity: 1; }
+    .scan-line {
+      position: absolute; top: 0; left: 0; width: 100%; height: 2px;
+      background: var(--neon-orange); opacity: 0.5;
+      animation: scan 2s linear infinite; pointer-events: none;
+    }
+    @keyframes scan { 0% { top: 0; } 100% { top: 100%; } }
+
+    .ai-terminal {
+      position: fixed; bottom: 120px; right: 40px;
+      width: 380px; height: 500px;
+      background: rgba(10, 10, 12, 0.95); backdrop-filter: blur(30px);
+      border: 1px solid rgba(255, 77, 0, 0.3); border-radius: 20px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.8), 0 0 40px rgba(255, 77, 0, 0.1);
+      display: flex; flex-direction: column; z-index: 2000;
+      opacity: 0; pointer-events: none; transform: translateY(20px) scale(0.95);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      overflow: hidden;
+    }
+    .ai-terminal.active { opacity: 1; pointer-events: all; transform: translateY(0) scale(1); }
+    
+    .term-header {
+      padding: 1rem 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.05);
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: var(--font-display); font-weight: 700; color: #fff;
+    }
+    .status-dot { width: 8px; height: 8px; background: #00FF66; border-radius: 50%; box-shadow: 0 0 10px #00FF66; }
+    
+    .term-body {
+      flex: 1; padding: 1.5rem; overflow-y: auto; display: flex; flex-direction: column; gap: 1.2rem;
+    }
+    .term-msg {
+      max-width: 85%; padding: 1rem; border-radius: 12px; font-size: 0.9rem; line-height: 1.5;
+    }
+    .msg-sys {
+      background: rgba(255, 77, 0, 0.1); border: 1px solid rgba(255, 77, 0, 0.2);
+      align-self: flex-start; border-top-left-radius: 0; color: #fff;
+    }
+    .msg-user {
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+      align-self: flex-end; border-top-right-radius: 0; color: var(--text-muted);
+    }
+
+    .term-input {
+      padding: 1rem; border-top: 1px solid rgba(255,255,255,0.05); display: flex; gap: 0.5rem;
+    }
+    .term-input input {
+      flex: 1; background: rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.1);
+      padding: 0.8rem 1.2rem; border-radius: 12px; color: white; font-family: var(--font-body); outline: none;
+    }
+    .term-input input:focus { border-color: var(--neon-orange); }
+    .term-input button {
+      background: var(--gradient-primary); border: none; width: 45px; height: 45px;
+      border-radius: 12px; color: white; cursor: pointer; transition: 0.3s;
+    }
+    .term-input button:hover { box-shadow: var(--shadow-neon); }
+
+    /* ================= AUTHENTICATION NEO-MODAL ================= */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(15px);
+      display: flex; justify-content: center; align-items: center; z-index: 3000;
+      opacity: 0; pointer-events: none; transition: 0.4s;
+    }
+    .modal-overlay.active { opacity: 1; pointer-events: all; }
+
+    .auth-box {
+      width: 100%; max-width: 380px; background: rgba(15, 15, 18, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 24px; padding: 3rem 2rem;
+      text-align: center; position: relative;
+      transform: translateY(30px) scale(0.9); transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1);
+      box-shadow: 0 40px 100px rgba(0,0,0,0.8), inset 0 0 20px rgba(255, 255, 255, 0.02);
+    }
+    .modal-overlay.active .auth-box { transform: translateY(0) scale(1); }
+
+    .box-glow { position: absolute; top: -50px; left: 50%; transform: translateX(-50%); width: 200px; height: 2px; background: var(--neon-orange); box-shadow: 0 0 40px 20px rgba(255, 77, 0, 0.2); }
+
+    .auth-title { font-family: var(--font-display); font-size: 2rem; margin-bottom: 0.5rem; color: #fff; }
+    .auth-desc { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 2.5rem; }
+
+    .soc-btn {
+      width: 100%; padding: 1.2rem; border-radius: 12px; margin-bottom: 1rem;
+      font-family: var(--font-display); font-weight: 700; font-size: 0.9rem;
+      display: flex; align-items: center; justify-content: center; gap: 12px; cursor: pointer; transition: 0.3s;
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); color: white;
+    }
+    .soc-btn:hover { background: rgba(255,255,255,0.1); transform: translateY(-3px); }
+    .soc-btn img { filter: invert(1); }
+
+    .close-modal {
+      position: absolute; top: 1.5rem; right: 1.5rem; background: transparent; border: none;
+      color: var(--text-muted); font-size: 1.2rem; cursor: pointer; transition: 0.2s;
+    }
+    .close-modal:hover { color: var(--neon-red); transform: rotate(90deg); }
+
+    /* ================= TOAST SYSTEM ================= */
+    .system-toast {
+      position: fixed; top: 100px; right: -400px;
+      background: rgba(10, 10, 12, 0.9); backdrop-filter: blur(10px);
+      border-left: 4px solid var(--neon-orange); border-radius: 8px;
+      padding: 1.2rem; color: white; font-family: var(--font-body); font-weight: 500;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6); z-index: 4000;
+      display: flex; align-items: center; gap: 1rem;
+      transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .system-toast.show { right: 20px; }
+    
+    /* Footer */
+    footer { margin-top: 4rem; padding: 4rem 0; border-top: 1px solid rgba(255,255,255,0.05); text-align: center; }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container nav-content">
+      <a href="#" class="logo" id="navHome">
+        <i class="fa-solid fa-cube" style="color:var(--neon-orange);"></i> <span>UNIFOODS</span>
+      </a>
+      <div class="nav-links">
+        <a href="#explore" class="nav-link" id="navExplore">Explore DB</a>
+        <a href="#categories" class="nav-link" id="navCategories">Modules</a>
+        <a href="#" class="nav-link" id="navAI">AI Core</a>
+        <button class="btn-neon" id="navSignIn">Authenticate</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="hero-grid"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    
+    <div class="hero-content">
+      <div class="hero-badge">System V.2.0 Active</div>
+      <h1 class="hero-title">Experience the <span>Future</span> of Dining.</h1>
+      <p style="color: var(--text-muted); font-size: 1.2rem; margin-bottom: 3rem; line-height: 1.6;">Access over 250+ algorithmically curated dishes from 14 global modules, delivered with uncompromised precision.</p>
+      
+      <div class="search-bar">
+        <i class="fa-solid fa-search" style="color:var(--text-muted);"></i>
+        <input type="text" placeholder="Initialize query (e.g. Sushi, Burgers)...">
+        <button class="search-btn"><i class="fa-solid fa-arrow-right"></i></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Output -->
+  <div class="container">
+    <div class="section-header" id="categories">
+      <h2 class="section-title"><i class="fa-solid fa-layer-group"></i> Active Modules</h2>
+    </div>
+
+    <!-- Horizontal Category Selector -->
+    <div class="category-slider" id="categorySlider">
+      <!-- Injected via Script -->
+    </div>
+
+    <div class="section-header" id="explore" style="margin-top: 2rem;">
+      <h2 class="section-title"><i class="fa-solid fa-database"></i> Registry</h2>
+    </div>
+
+    <!-- Dynamic 3D Grid -->
+    <div class="menu-grid" id="menuGrid">
+      <!-- Injected via Script -->
+    </div>
+  </div>
+
+  <footer>
+    <div class="logo" style="justify-content: center; margin-bottom: 1rem;">
+      <i class="fa-solid fa-cube" style="color:var(--neon-orange);"></i> <span>UNIFOODS // OS</span>
+    </div>
+    <p style="color: var(--text-muted); font-size: 0.9rem;">&copy; 2026 UNIFOODS System Architecture. All nodes secured.</p>
+  </footer>
+
+  <!-- Neo Auth Modal -->
+  <div class="modal-overlay" id="authModal">
+    <div class="auth-box">
+      <div class="box-glow"></div>
+      <button class="close-modal" id="closeModal"><i class="fa-solid fa-xmark"></i></button>
+      <i class="fa-solid fa-fingerprint" style="font-size: 3.5rem; color: var(--neon-orange); margin-bottom: 1.5rem; filter: drop-shadow(0 0 10px rgba(255,77,0,0.5));"></i>
+      <h2 class="auth-title">Identify</h2>
+      <p class="auth-desc">Establish secure connection to synchronize user preferences.</p>
+      
+      <button class="soc-btn" onclick="fireToast('Connection established via Alphabet Inc.')">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg" width="20" alt="G"> Authenticate via Google
+      </button>
+      <button class="soc-btn" onclick="fireToast('Connection established via Meta Platforms.')">
+        <i class="fa-brands fa-facebook-f" style="font-size: 1.2rem;"></i> Authenticate via Facebook
+      </button>
+    </div>
+  </div>
+
+  <!-- Cyber AI Widget -->
+  <div class="cyber-ai-bubble" id="aiBubble">
+    <div class="scan-line"></div>
+    <i class="fa-solid fa-microchip"></i>
+  </div>
+  
+  <div class="ai-terminal" id="aiTerminal">
+    <div class="term-header">
+      <div style="display:flex; align-items:center; gap:0.6rem;">
+        <div class="status-dot"></div> <span style="font-size:0.9rem;">UNI_CORE v.9.4</span>
+      </div>
+      <i class="fa-solid fa-angle-down" id="closeAI" style="cursor: pointer; color:var(--text-muted);"></i>
+    </div>
+    <div class="term-body" id="termBody">
+      <div class="term-msg msg-sys"><i class="fa-solid fa-terminal"></i> System online. Synthesizing flavor profiles. Input parameter, e.g., "spicy" or "Italian".</div>
+    </div>
+    <div class="term-input">
+      <input type="text" id="aiInput" placeholder="> Enter command..." onkeypress="if(event.key === 'Enter') executeQuery()">
+      <button onclick="executeQuery()"><i class="fa-solid fa-paper-plane"></i></button>
+    </div>
+  </div>
+
+  <!-- System Toast -->
+  <div class="system-toast" id="systemToast">
+    <i class="fa-solid fa-circle-check" style="color:var(--neon-orange); font-size:1.5rem;"></i>
+    <span id="toastMsg">Action completed.</span>
+  </div>
+
+  <!-- LOGIC SYSTEM -->
+  <script>
+    // System Config
+    const cuisinesConfig = {
+      "Indian": 25, "American": 22, "Italian": 20, "Mexican": 18, "Japanese": 16, 
+      "Thai": 12, "Chinese": 15, "French": 12, "Mediterranean": 12, "Middle Eastern": 10, 
+      "Korean": 10, "Spanish": 8, "Vietnamese": 8, "Greek": 8
+    };
+
+    const namePrefixes = ["Synthetic", "Neon", "Cyber", "Quantum", "Plasma", "Neural", "Void", "Holo", "Astro", "Nova"];
+    const baseNames = {
+      "Indian": ["Vindaloo Array", "Tikka Matrix", "Biryani Sequence", "Curry Node"],
+      "American": ["Smash Burger", "Rib Matrix", "Mac & Cheese Array", "Steak Protocol"],
+      "Italian": ["Margherita Loop", "Pasta Array", "Carbonara String", "Risotto Node"],
+      "Mexican": ["Taco String", "Enchilada Loop", "Burrito Node", "Guacamole Buffer"],
+      "Japanese": ["Sushi Array", "Ramen Protocol", "Sashimi Node", "Tempura Hash"],
+      "Thai": ["Pad Thai Loop", "Curry Protocol", "Tom Yum Buffer"],
+      "Chinese": ["Dim Sum Array", "Wok String", "Peking Node"],
+      "French": ["Croissant Matrix", "Escargot Node", "Coq au Vin Hash"],
+      "Mediterranean": ["Paella Protocol", "Hummus Array", "Shawarma Loop"],
+      "Middle Eastern": ["Falafel Hash", "Kebab Node", "Baklava Buffer"],
+      "Korean": ["Bibimbap Array", "Bulgogi Loop", "Tteokbokki String"],
+      "Spanish": ["Tapas Protocol", "Churros Array", "Gazpacho Hash"],
+      "Vietnamese": ["Pho Matrix", "Banh Mi Node", "Spring Roll Buffer"],
+      "Greek": ["Gyros String", "Souvlaki Loop", "Moussaka Protocol"]
+    };
+
+    const db = [];
+    let recordId = 1;
+
+    // Database initialization
+    Object.entries(cuisinesConfig).forEach(([cuisine, count]) => {
+      for(let i=0; i<count; i++) {
+        const prefix = namePrefixes[Math.floor(Math.random() * namePrefixes.length)];
+        const base = baseNames[cuisine][Math.floor(Math.random() * baseNames[cuisine].length)];
+        const price = (Math.random() * (32 - 8) + 8).toFixed(2);
+        
+        db.push({
+          id: recordId++,
+          name: `${prefix} ${base}`.trim(),
+          cuisine: cuisine,
+          price: price,
+          seed: Math.floor(Math.random() * 9999)
+        });
+      }
+    });
+
+    while(db.length < 250) {
+      const tg = Object.keys(cuisinesConfig)[Math.floor(Math.random() * Object.keys(cuisinesConfig).length)];
+      db.push({ id: recordId++, name: `System Override ${tg}`, cuisine: tg, price: (Math.random() * 30 + 10).toFixed(2), seed: Math.floor(Math.random() * 9999) });
+    }
+
+    // Engine UI
+    const grid = document.getElementById('menuGrid');
+    const slider = document.getElementById('categorySlider');
+    const toast = document.getElementById('systemToast');
+    const toastMsg = document.getElementById('toastMsg');
+    let tTimer;
+
+    function initUI() {
+      // Build filters
+      slider.innerHTML = `<button class="cat-chip active" data-filter="All">All Data <span class="cat-count">${db.length}</span></button>`;
+      Object.keys(cuisinesConfig).forEach(c => {
+        const count = db.filter(d => d.cuisine === c).length;
+        slider.innerHTML += `<button class="cat-chip" data-filter="${c}">${c} <span class="cat-count">${count}</span></button>`;
+      });
+
+      document.querySelectorAll('.cat-chip').forEach(c => {
+        c.addEventListener('click', () => {
+          document.querySelectorAll('.cat-chip').forEach(b => b.classList.remove('active'));
+          c.classList.add('active');
+          renderData(c.dataset.filter);
+        });
+      });
+      renderData('All');
+    }
+
+    function renderData(filter) {
+      const data = filter === 'All' ? db : db.filter(d => d.cuisine === filter);
+      grid.innerHTML = '';
+      
+      data.forEach((item, index) => {
+        const imgUrl = `https://picsum.photos/seed/${item.cuisine}${item.seed}/400/300`;
+        // Cascading delay for high-tech feeling
+        const delay = (index % 12) * 0.05;
+        grid.innerHTML += `
+          <div class="dish-card" style="animation: fadeInUp 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) ${delay}s both;">
+            <div class="dish-cuisine-tag">${item.cuisine}</div>
+            <div class="dish-img-wrap">
+              <img src="${imgUrl}" alt="${item.name}" class="dish-img" loading="lazy">
+              <div class="dish-overlay"></div>
+            </div>
+            <div class="dish-body">
+              <h3 class="dish-name">${item.name}</h3>
+              <div class="dish-footer">
+                <div class="dish-price"><span>ETH</span>${(item.price * 0.003).toFixed(4)} <span style="color:#8A8B95; font-size:0.7rem;">($${item.price})</span></div>
+                <button class="btn-buy" onclick="fireToast('Transaction queued: ${item.name}')"><i class="fa-solid fa-arrow-right"></i></button>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function fireToast(msg) {
+      toastMsg.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(tTimer);
+      tTimer = setTimeout(() => toast.classList.remove('show'), 3500);
+      document.getElementById('authModal').classList.remove('active');
+    }
+
+    // Modal
+    document.getElementById('navSignIn').onclick = () => document.getElementById('authModal').classList.add('active');
+    document.getElementById('closeModal').onclick = () => document.getElementById('authModal').classList.remove('active');
+    
+    // Auth Smooth Scrolling
+    document.getElementById('navHome').onclick = (e) => { e.preventDefault(); window.scrollTo(0,0); document.querySelector('[data-filter="All"]').click(); };
+    document.getElementById('navExplore').onclick = (e) => { e.preventDefault(); document.getElementById('explore').scrollIntoView(); };
+    document.getElementById('navCategories').onclick = (e) => { e.preventDefault(); document.getElementById('categories').scrollIntoView(); };
+
+    // AI Core
+    const term = document.getElementById('aiTerminal');
+    const termBody = document.getElementById('termBody');
+    const input = document.getElementById('aiInput');
+
+    document.getElementById('navAI').onclick = (e) => { e.preventDefault(); term.classList.add('active'); input.focus(); };
+    document.getElementById('aiBubble').onclick = () => { term.classList.toggle('active'); input.focus(); };
+    document.getElementById('closeAI').onclick = () => term.classList.remove('active');
+
+    function executeQuery() {
+      const q = input.value.trim().toLowerCase();
+      if(!q) return;
+      
+      termBody.innerHTML += `<div class="term-msg msg-user">> ${input.value}</div>`;
+      input.value = '';
+      termBody.scrollTop = termBody.scrollHeight;
+
+      setTimeout(() => {
+        let res = "Analysis complete. Recommendation matrix compiling. Try specific parameters like 'veg', 'spicy', or 'italian'.";
+        if(q.includes('spicy')) res = "Warning: Capsaicin levels detected. Filtering 'Authentic Vindaloo Array' and 'Spicy Tteokbokki String'.";
+        else if(q.includes('veg')) res = "Scanning botanical nodes... Recommendation: 'Margherita Loop' or 'Falafel Hash'.";
+        else if(q.includes('italian')) res = "Module [Italian] engaged. 20+ pasta and pizza simulations available in Registry.";
+        else if(q.includes('recommend')) res = "Optimal selection identified: The Quantum Omakase. Executing appetite protocol.";
+        
+        termBody.innerHTML += `<div class="term-msg msg-sys"><i class="fa-solid fa-terminal"></i> ${res}</div>`;
+        termBody.scrollTop = termBody.scrollHeight;
+      }, 700);
+    }
+
+    // Boot
+    window.onload = initUI;
+  </script>
+</body>
+</html>

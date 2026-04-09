@@ -1,0 +1,191 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ═══════════════════════════════════════════
+   UNIFOODS — Premium Design System
+   Color: Deep Vermillion + Warm Neutrals + Amber Gold
+   ═══════════════════════════════════════════ */
+
+@layer base {
+  :root {
+    --brand:       #FF6B00;
+    --brand-light: #FFF1EE;
+    --brand-dark:  #E23744;
+    --gold:        #F59E0B;
+    --ink-50:      #FAFAF8;
+    --ink-800:     #1A1714;
+    --ink-900:     #0F0D0B;
+    --surface:     #FFFFFF;
+    --border:      #E8E6E1;
+    --radius-card: 1.25rem;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: 'Outfit', 'Inter', system-ui, sans-serif;
+    background-color: #000000;
+    color: #FFFFFF;
+    transition: background-color 500ms cubic-bezier(0.4, 0, 0.2, 1), color 500ms cubic-bezier(0.4, 0, 0.2, 1);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: 1.5;
+  }
+
+  /* Force Pure Black Global */
+  .dark body, body {
+    background-color: #000000 !important;
+    color: #FFFFFF !important;
+  }
+
+  /* Transitions for all elements */
+  * {
+    transition: background-color 300ms cubic-bezier(0.4, 0, 0.2, 1), border-color 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  /* Smooth default transitions on interactive elements */
+  a, button {
+    transition: color 150ms ease, background-color 150ms ease,
+                border-color 150ms ease, box-shadow 150ms ease,
+                transform 150ms ease, opacity 150ms ease;
+  }
+
+  h1, h2, h3, h4, h5 {
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+  }
+}
+
+@layer components {
+  /* ── Buttons ── */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl 
+           font-bold text-white text-sm tracking-wide
+           hover:-translate-y-0.5 active:translate-y-0;
+    background: linear-gradient(135deg, #D4380D 0%, #FF6347 100%);
+    box-shadow: 0 4px 20px rgba(212,56,13,0.28);
+  }
+  .btn-primary:hover {
+    box-shadow: 0 8px 28px rgba(212,56,13,0.38);
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl
+           font-bold text-ink-800 text-sm border border-ink-200
+           hover:border-brand hover:text-brand bg-white;
+  }
+
+  /* ── Card base ── */
+  .card {
+    @apply bg-[#0D0B09] rounded-2xl border border-white/5;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    transition: transform 250ms ease, box-shadow 250ms ease, border-color 250ms ease;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 6px rgba(15,13,11,0.04), 0 16px 40px rgba(15,13,11,0.10);
+    border-color: #FFC2B4;
+  }
+
+  /* ── Section heading ── */
+  .section-heading {
+    @apply text-2xl font-black text-ink-800 tracking-tight;
+  }
+
+  /* ── Badge ── */
+  .badge {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full
+           text-xs font-bold tracking-wide;
+  }
+  .badge-brand {
+    background: #FFF1EE;
+    color: #D4380D;
+  }
+  .badge-gold {
+    background: #FEF3C7;
+    color: #D97706;
+  }
+  .badge-dark {
+    background: rgba(15,13,11,0.65);
+    color: #FFFFFF;
+    backdrop-filter: blur(4px);
+  }
+
+  /* ── Input ── */
+  .input-base {
+    @apply w-full px-4 py-3 rounded-xl border border-ink-200 bg-white
+           text-ink-800 placeholder-ink-400 outline-none
+           focus:border-brand focus:ring-2;
+    --tw-ring-color: rgba(212,56,13,0.15);
+    transition: border-color 200ms ease, box-shadow 200ms ease;
+  }
+}
+
+@layer utilities {
+  /* ── Scrollbar hide ── */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar { display: none; }
+
+  /* ── Text gradient ── */
+  .text-brand-gradient {
+    background: linear-gradient(135deg, #D4380D, #FF6347);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .text-gold-gradient {
+    background: linear-gradient(135deg, #D97706, #F59E0B);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ── Glass effect ── */
+  .glass {
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.22);
+  }
+  .glass-dark {
+    background: rgba(15,13,11,0.55);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.10);
+  }
+
+  /* ── Gradient backgrounds ── */
+  .bg-page { background-color: #FAFAF8; }
+  .bg-section { background-color: #F4F3F0; }
+}
+
+/* ── Global scrollbar ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #F4F3F0; }
+::-webkit-scrollbar-thumb { background: #D4380D; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #9A2507; }
+
+/* ── Focus ring ── */
+:focus-visible {
+  outline: 2px solid #D4380D;
+  outline-offset: 2px;
+}
+
+/* ── Selection ── */
+::selection {
+  background: rgba(212,56,13,0.15);
+  color: #D4380D;
+}

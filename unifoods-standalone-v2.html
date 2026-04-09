@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>UNIFOODS | Premium Global Delivery</title>
+  <!-- Google Fonts & Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    :root {
+      --primary-gradient: linear-gradient(135deg, #FF6A1A 0%, #F43F00 100%);
+      --bg-color: #FEFAF5;
+      --text-main: #1E1E2A;
+      --text-muted: #6B6B7B;
+      --card-bg: #FFFFFF;
+      --border-color: #FFEDE3;
+      --hero-bg: linear-gradient(120deg, #FFF2E6 0%, #FFE4D4 100%);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+    
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      background: rgba(254, 250, 245, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 106, 26, 0.1);
+      z-index: 1000;
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+    }
+
+    .nav-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+      background: var(--primary-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .nav-link {
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: color 0.2s ease;
+    }
+
+    .nav-link:hover { color: #F43F00; }
+
+    .btn-signin {
+      background: transparent;
+      border: 2px solid #FF6A1A;
+      color: #FF6A1A;
+      padding: 0.6rem 1.5rem;
+      border-radius: 50px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-signin:hover {
+      background: var(--primary-gradient);
+      color: white;
+      border-color: transparent;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(255, 106, 26, 0.3);
+    }
+
+    /* Hero Section */
+    .hero {
+      background: var(--hero-bg);
+      padding: 6rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: -50%; left: -50%; width: 200%; height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.4) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero-title {
+      font-size: 4rem;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      color: var(--text-main);
+    }
+
+    .hero-title span {
+      background: var(--primary-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto 2rem;
+      font-weight: 500;
+    }
+
+    /* Category Slider */
+    .category-section {
+      max-width: 1400px;
+      margin: 4rem auto 2rem;
+      padding: 0 2rem;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .category-slider {
+      display: flex;
+      gap: 1rem;
+      overflow-x: auto;
+      padding-bottom: 1rem;
+      scrollbar-width: none; /* Firefox */
+      -webkit-overflow-scrolling: touch;
+    }
+    .category-slider::-webkit-scrollbar { display: none; }
+
+    .category-chip {
+      background: white;
+      border: 1px solid var(--border-color);
+      padding: 0.8rem 1.5rem;
+      border-radius: 50px;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .category-chip:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(255, 106, 26, 0.15);
+      border-color: #FF6A1A;
+      color: #F43F00;
+    }
+
+    .category-chip.active {
+      background: var(--primary-gradient);
+      color: white;
+      border-color: transparent;
+      box-shadow: 0 8px 20px rgba(255, 106, 26, 0.3);
+    }
+
+    .dish-count {
+      font-size: 0.8rem;
+      opacity: 0.8;
+      background: rgba(0,0,0,0.05);
+      padding: 2px 8px;
+      border-radius: 12px;
+    }
+    .active .dish-count { background: rgba(255,255,255,0.2); }
+
+    /* Menu Grid */
+    .menu-grid {
+      max-width: 1400px;
+      margin: 0 auto 4rem;
+      padding: 0 2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.8rem;
+    }
+
+    .dish-card {
+      background: var(--card-bg);
+      border-radius: 28px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .dish-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(255, 106, 26, 0.12);
+    }
+
+    .dish-img {
+      height: 200px;
+      width: 100%;
+      object-fit: cover;
+      background: #f0f0f0;
+    }
+
+    .dish-content {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .dish-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 0.5rem;
+    }
+
+    .dish-name {
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--text-main);
+    }
+
+    .dish-cuisine {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 700;
+      color: #F43F00;
+      background: rgba(255, 106, 26, 0.1);
+      padding: 4px 8px;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      align-self: flex-start;
+    }
+
+    .dish-footer {
+      margin-top: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 1rem;
+      border-top: 1px dashed var(--border-color);
+    }
+
+    .dish-price {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .btn-order {
+      background: var(--bg-color);
+      color: #F43F00;
+      border: 1px solid #FFEDE3;
+      padding: 0.6rem 1.2rem;
+      border-radius: 50px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .dish-card:hover .btn-order {
+      background: var(--primary-gradient);
+      color: white;
+      border-color: transparent;
+    }
+
+    /* Auth Modal */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(30, 30, 42, 0.6);
+      backdrop-filter: blur(8px);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    
+    .modal-overlay.active { display: flex; opacity: 1; }
+
+    .modal-content {
+      background: white;
+      width: 100%;
+      max-width: 400px;
+      border-radius: 32px;
+      padding: 2.5rem;
+      text-align: center;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+      transform: translateY(20px);
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+    }
+    
+    .modal-overlay.active .modal-content { transform: translateY(0); }
+
+    .modal-close {
+      position: absolute;
+      top: 1.5rem; right: 1.5rem;
+      background: var(--bg-color);
+      border: none;
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      color: var(--text-muted);
+      transition: 0.2s;
+    }
+    .modal-close:hover { background: #FFEDE3; color: #F43F00; }
+
+    .social-btn {
+      width: 100%;
+      padding: 1rem;
+      border-radius: 16px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 1rem;
+      transition: 0.2s;
+      border: 1px solid transparent;
+    }
+    .btn-google { background: white; border-color: #E2E8F0; color: #1E1E2A; }
+    .btn-google:hover { background: #F8FAFC; border-color: #CBD5E1; }
+    .btn-facebook { background: #1877F2; color: white; }
+    .btn-facebook:hover { background: #166FE5; }
+
+    /* AI Assistant */
+    .ai-bubble {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 60px;
+      height: 60px;
+      background: var(--primary-gradient);
+      border-radius: 50%;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 1.5rem;
+      box-shadow: 0 10px 25px rgba(255, 106, 26, 0.4);
+      cursor: pointer;
+      z-index: 1500;
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .ai-bubble:hover { transform: scale(1.1); }
+
+    .ai-panel {
+      position: fixed;
+      bottom: 100px;
+      right: 30px;
+      width: 340px;
+      background: white;
+      border-radius: 24px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+      border: 1px solid var(--border-color);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      z-index: 1500;
+      opacity: 0;
+      transform: translateY(20px) scale(0.95);
+      transform-origin: bottom right;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    
+    .ai-panel.active {
+      display: flex;
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .ai-header {
+      background: var(--primary-gradient);
+      color: white;
+      padding: 1rem 1.5rem;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .ai-body {
+      padding: 1.5rem;
+      height: 300px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      background: #FAFAFA;
+    }
+
+    .msg {
+      max-width: 85%;
+      padding: 0.8rem 1rem;
+      border-radius: 16px;
+      font-size: 0.9rem;
+      line-height: 1.4;
+    }
+    .msg-bot {
+      background: white;
+      border: 1px solid var(--border-color);
+      align-self: flex-start;
+      border-bottom-left-radius: 4px;
+    }
+    .msg-user {
+      background: #FFF2E6;
+      color: #D94C00;
+      align-self: flex-end;
+      border-bottom-right-radius: 4px;
+    }
+
+    .ai-input {
+      display: flex;
+      padding: 1rem;
+      background: white;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .ai-input input {
+      flex: 1;
+      border: 1px solid #E2E8F0;
+      padding: 0.8rem 1rem;
+      border-radius: 50px;
+      outline: none;
+      font-family: inherit;
+    }
+    .ai-input input:focus { border-color: #FF6A1A; }
+
+    .ai-input button {
+      background: #FF6A1A;
+      color: white;
+      border: none;
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      margin-left: 0.5rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.2s;
+    }
+    .ai-input button:hover { background: #F43F00; }
+
+    /* Footer */
+    footer {
+      background: var(--text-main);
+      color: white;
+      padding: 4rem 2rem 2rem;
+      text-align: center;
+      margin-top: auto;
+    }
+    footer .logo { justify-content: center; margin-bottom: 1rem; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 30px; left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--text-main);
+      color: white;
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      z-index: 3000;
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero-title { font-size: 2.8rem; }
+      .nav-links { display: none; /* simple mobile adapt */ }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo" id="navHome">
+        <i class="fa-solid fa-bowl-food"></i> UNIFOODS
+      </a>
+      <div class="nav-links">
+        <a href="#explore" class="nav-link" id="navExplore"><i class="fa-solid fa-compass"></i> Explore</a>
+        <a href="#categories" class="nav-link" id="navCategories"><i class="fa-solid fa-tags"></i> Categories</a>
+        <a href="#" class="nav-link" id="navAI"><i class="fa-solid fa-robot"></i> AI Assistant</a>
+        <button class="btn-signin" id="navSignIn"><i class="fa-regular fa-circle-user"></i> Sign In</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <h1 class="hero-title">Taste without <span>borders</span>.</h1>
+    <p class="hero-subtitle">Experience 250+ authentic dishes from 14 international cuisines, delivered perfectly to your door with Swiggy-speed and Zomato-premium quality.</p>
+  </section>
+
+  <!-- Categories -->
+  <section class="category-section" id="categories">
+    <h2 class="section-title"><i class="fa-solid fa-fire text-orange"></i> Shop by Cuisine</h2>
+    <div class="category-slider" id="categorySlider">
+      <!-- Chips injected here -->
+    </div>
+  </section>
+
+  <!-- Menu Grid -->
+  <section class="menu-grid" id="explore">
+    <!-- Dish cards injected here -->
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="logo">
+      <i class="fa-solid fa-bowl-food"></i> UNIFOODS
+    </div>
+    <p style="color: #A0A0AB; margin-bottom: 2rem;">Global flavors, delivered. Bringing elite culinary experiences from 14+ countries.</p>
+    <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.5rem; font-size: 0.9rem; color: #6B6B7B;">
+      &copy; 2026 UNIFOODS Platform. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- Auth Modal -->
+  <div class="modal-overlay" id="authModal">
+    <div class="modal-content">
+      <button class="modal-close" id="closeModal"><i class="fa-solid fa-xmark"></i></button>
+      <i class="fa-solid fa-user-shield" style="font-size: 3rem; color: #FF6A1A; margin-bottom: 1rem;"></i>
+      <h2 style="margin-bottom: 0.5rem;">Welcome to UNIFOODS</h2>
+      <p style="color: var(--text-muted); margin-bottom: 2rem; font-size: 0.95rem;">Sign in to track orders and save favorites.</p>
+      
+      <button class="social-btn btn-google" onclick="showToast('✅ Logged in securely with Google!')">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg" width="20" alt="G"> Continue with Google
+      </button>
+      <button class="social-btn btn-facebook" onclick="showToast('✅ Logged in securely with Facebook!')">
+        <i class="fa-brands fa-facebook-f"></i> Continue with Facebook
+      </button>
+    </div>
+  </div>
+
+  <!-- AI Assistant -->
+  <div class="ai-bubble" id="aiBubble">
+    <i class="fa-solid fa-robot"></i>
+  </div>
+  
+  <div class="ai-panel" id="aiPanel">
+    <div class="ai-header">
+      <span><i class="fa-solid fa-sparkles"></i> UNI AI Chef</span>
+      <i class="fa-solid fa-xmark" id="closeAI" style="cursor: pointer;"></i>
+    </div>
+    <div class="ai-body" id="aiBody">
+      <div class="msg msg-bot">Hello! I'm your AI Chef. Craving something specific? Try asking for "spicy dishes" or "Italian food"! 👨‍🍳</div>
+    </div>
+    <div class="ai-input">
+      <input type="text" id="aiInput" placeholder="Ask me anything..." onkeypress="if(event.key === 'Enter') sendQuery()">
+      <button onclick="sendQuery()"><i class="fa-solid fa-paper-plane"></i></button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">Added to cart!</div>
+
+  <script>
+    // --- DISH DATA GENERATION ---
+    const cuisinesConfig = {
+      "Indian": 25, "American": 22, "Italian": 20, "Mexican": 18, "Japanese": 16, 
+      "Thai": 12, "Chinese": 15, "French": 12, "Mediterranean": 12, "Middle Eastern": 10, 
+      "Korean": 10, "Spanish": 8, "Vietnamese": 8, "Greek": 8
+    };
+
+    const namePrefixes = ["Authentic", "Spicy", "Classic", "Premium", "Signature", "Traditional", "Chef's Special", "Deluxe", "Ultimate", "Rustic"];
+    const baseNames = {
+      "Indian": ["Biryani", "Butter Chicken", "Samosa", "Paneer Tikka", "Dosa", "Tandoori Chicken"],
+      "American": ["Burger", "BBQ Ribs", "Mac & Cheese", "Buffalo Wings", "Steak", "Hot Dog"],
+      "Italian": ["Margherita Pizza", "Lasagna", "Carbonara", "Risotto", "Tiramisu", "Ravioli"],
+      "Mexican": ["Tacos", "Enchiladas", "Guacamole", "Burrito bowl", "Quesadilla", "Fajitas"],
+      "Japanese": ["Sushi Roll", "Ramen", "Tempura", "Sashimi", "Udon", "Teriyaki"],
+      "Thai": ["Pad Thai", "Green Curry", "Tom Yum", "Massaman Curry", "Papaya Salad"],
+      "Chinese": ["Kung Pao", "Dim Sum", "Peking Duck", "Sweet & Sour", "Fried Rice"],
+      "French": ["Coq au Vin", "Ratatouille", "Croissant", "Beef Bourguignon", "Escargot"],
+      "Mediterranean": ["Paella", "Falafel Plate", "Shawarma", "Hummus Bowl", "Kebab"],
+      "Middle Eastern": ["Baba Ganoush", "Mansaf", "Shish Taouk", "Baklava", "Fattoush"],
+      "Korean": ["Bibimbap", "Bulgogi", "Kimchi Jjigae", "Tteokbokki", "Korean Fried Chicken"],
+      "Spanish": ["Tapas Platter", "Gazpacho", "Churros", "Tortilla Espanola", "Jamón"],
+      "Vietnamese": ["Pho", "Banh Mi", "Spring Rolls", "Bun Cha", "Viet Coffee"],
+      "Greek": ["Moussaka", "Souvlaki", "Tzatziki", "Greek Salad", "Gyros"]
+    };
+
+    const allDishes = [];
+    let currentId = 1;
+
+    // Generate minimum requirements per category
+    Object.entries(cuisinesConfig).forEach(([cuisine, count]) => {
+      for(let i=0; i<count; i++) {
+        const prefix = namePrefixes[Math.floor(Math.random() * namePrefixes.length)];
+        const base = baseNames[cuisine][Math.floor(Math.random() * baseNames[cuisine].length)];
+        const price = (Math.random() * (32 - 8) + 8).toFixed(2);
+        
+        allDishes.push({
+          id: currentId++,
+          name: `${prefix} ${base} ${i > 5 ? 'V'+i : ''}`.trim(),
+          cuisine: cuisine,
+          price: price,
+          seed: Math.floor(Math.random() * 1000)
+        });
+      }
+    });
+
+    // Make sure we hit at least 250 (current total: ~196 from map + padding)
+    while(allDishes.length < 250) {
+      const targetCuisine = Object.keys(cuisinesConfig)[Math.floor(Math.random() * Object.keys(cuisinesConfig).length)];
+      allDishes.push({
+        id: currentId++,
+        name: `Chef's Surprise ${targetCuisine} Bowl`,
+        cuisine: targetCuisine,
+        price: (Math.random() * (32 - 8) + 8).toFixed(2),
+        seed: Math.floor(Math.random() * 1000)
+      });
+    }
+
+    // --- DOM ELEMENTS ---
+    const grid = document.getElementById('explore');
+    const slider = document.getElementById('categorySlider');
+    const toast = document.getElementById('toast');
+    let toastTimeout;
+
+    // --- RENDER FUNCTIONS ---
+    function renderCategories() {
+      // 'All' Chip
+      slider.innerHTML = `<div class="category-chip active" data-filter="All">All <span class="dish-count">${allDishes.length}</span></div>`;
+      
+      Object.keys(cuisinesConfig).forEach(cuisine => {
+        const count = allDishes.filter(d => d.cuisine === cuisine).length;
+        slider.innerHTML += `<div class="category-chip" data-filter="${cuisine}">${cuisine} <span class="dish-count">${count}</span></div>`;
+      });
+
+      // Events
+      document.querySelectorAll('.category-chip').forEach(chip => {
+        chip.addEventListener('click', (e) => {
+          document.querySelectorAll('.category-chip').forEach(c => c.classList.remove('active'));
+          chip.classList.add('active');
+          renderGrid(chip.dataset.filter);
+        });
+      });
+    }
+
+    function renderGrid(filter = 'All') {
+      const filtered = filter === 'All' ? allDishes : allDishes.filter(d => d.cuisine === filter);
+      grid.innerHTML = '';
+      
+      filtered.forEach(dish => {
+        // High quality placeholder visually mapped by seed
+        const imgUrl = `https://picsum.photos/seed/${dish.cuisine}${dish.seed}/400/300`;
+        
+        grid.innerHTML += `
+          <div class="dish-card">
+            <img src="${imgUrl}" alt="${dish.name}" class="dish-img" loading="lazy">
+            <div class="dish-content">
+              <div class="dish-cuisine"><i class="fa-solid fa-earth-americas"></i> ${dish.cuisine}</div>
+              <h3 class="dish-name">${dish.name}</h3>
+              <div class="dish-footer">
+                <span class="dish-price">$${dish.price}</span>
+                <button class="btn-order" onclick="orderItem('${dish.name}')">Order Now</button>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    // --- INTERACTIONS ---
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => toast.classList.remove('show'), 3000);
+      
+      // Also close modal if open
+      document.getElementById('authModal').classList.remove('active');
+    }
+
+    function orderItem(name) {
+      showToast(`🛒 Added ${name} to your cart!`);
+    }
+
+    // Modal
+    document.getElementById('navSignIn').onclick = () => document.getElementById('authModal').classList.add('active');
+    document.getElementById('closeModal').onclick = () => document.getElementById('authModal').classList.remove('active');
+    
+    // Smooth Scroll overrides
+    document.getElementById('navHome').onclick = (e) => { e.preventDefault(); window.scrollTo(0,0); document.querySelector('[data-filter="All"]').click(); };
+    
+    // --- AI ASSISTANT ---
+    const aiBubble = document.getElementById('aiBubble');
+    const aiPanel = document.getElementById('aiPanel');
+    const aiBody = document.getElementById('aiBody');
+    const aiInput = document.getElementById('aiInput');
+
+    document.getElementById('navAI').onclick = (e) => { e.preventDefault(); aiPanel.classList.add('active'); };
+    aiBubble.onclick = () => aiPanel.classList.toggle('active');
+    document.getElementById('closeAI').onclick = () => aiPanel.classList.remove('active');
+
+    function appendMsg(text, isUser) {
+      const div = document.createElement('div');
+      div.className = `msg ${isUser ? 'msg-user' : 'msg-bot'}`;
+      div.innerHTML = isUser ? text : `<i class="fa-solid fa-robot" style="color:#FF6A1A"></i> &nbsp; ${text}`;
+      aiBody.appendChild(div);
+      aiBody.scrollTop = aiBody.scrollHeight;
+    }
+
+    function sendQuery() {
+      const query = aiInput.value.trim().toLowerCase();
+      if(!query) return;
+      
+      appendMsg(aiInput.value, true);
+      aiInput.value = '';
+
+      setTimeout(() => {
+        let response = "I'm a bit busy cooking! Try asking for something like 'Vegetarian', 'Spicy', or 'Italian'.";
+        
+        if(query.includes('spicy')) response = "🌶️ Looking for heat? I highly recommend the Spicy Tteokbokki or the Authentic Vindaloo!";
+        else if(query.includes('veg')) response = "🥗 Lots of green choices! How about the Margherita Pizza or a fresh Falafel Plate?";
+        else if(query.includes('italian')) response = "🍝 Ah, Italia! Check the 'Italian' filter for 20+ dishes including Lasagna and Carbonara.";
+        else if(query.includes('recommend')) response = "✨ My personal favorite today is the Chef's Surprise Japanese Bowl. Give it a try!";
+        else if(cuisinesConfig[query.charAt(0).toUpperCase() + query.slice(1)]) {
+          response = `🌍 Yes! We have ${cuisinesConfig[query.charAt(0).toUpperCase() + query.slice(1)]} amazing dishes from that cuisine. Click the category filter above!`;
+        }
+
+        appendMsg(response, false);
+      }, 600);
+    }
+
+    // Init
+    renderCategories();
+    renderGrid();
+  </script>
+</body>
+</html>

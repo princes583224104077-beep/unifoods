@@ -1,0 +1,78 @@
+﻿
+C:\Users\prince\OneDrive\Desktop\UNIFOODS\unifoods-app\src\components\LoginModal.jsx
+  2:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+C:\Users\prince\OneDrive\Desktop\UNIFOODS\unifoods-app\src\components\Navbar.jsx
+  4:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+C:\Users\prince\OneDrive\Desktop\UNIFOODS\unifoods-app\src\components\OfferCarousel.jsx
+  2:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+C:\Users\prince\OneDrive\Desktop\UNIFOODS\unifoods-app\src\pages\AIPicks.jsx
+    1:27  error  'useEffect' is defined but never used. Allowed unused vars must match /^[A-Z_]/u                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          no-unused-vars
+    2:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             no-unused-vars
+  144:51  error  Error: Cannot call impure function during render
+
+`Math.random` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent).
+
+  142 |                                 className="absolute -top-2 -right-2 z-20 px-3 py-1 rounded-full bg-emerald-500 text-white text-[10px] font-black shadow-xl"
+  143 |                               >
+> 144 |                                 {Math.floor(200 + Math.random() * 600)} Kcal
+      |                                                   ^^^^^^^^^^^^^ Cannot call impure function
+  145 |                               </motion.div>
+  146 |                            </div>
+  147 |                         ))}  react-hooks/purity
+
+C:\Users\prince\OneDrive\Desktop\UNIFOODS\unifoods-app\src\pages\Cart.jsx
+   2:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     no-unused-vars
+   8:39  error  Error: Cannot call impure function during render
+
+`Math.random` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent).
+
+   6 |
+   7 | const CartImage = ({ item }) => {
+>  8 |   const seed = item?.id || Math.floor(Math.random() * 1000);
+     |                                       ^^^^^^^^^^^^^ Cannot call impure function
+   9 |   const name = item?.name || 'Delicious Food';
+  10 |   const [src, setSrc] = useState(`https://image.pollinations.ai/prompt/${encodeURIComponent(name + ' food photography professional 4k')}?width=200&height=200&nologo=true&seed=${seed}&model=flux`);
+  11 |   return (  react-hooks/purity
+  10:15  error  'setSrc' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            no-unused-vars
+
+C:\Users\prince\OneDrive\Desktop\UNIFOODS\unifoods-app\src\pages\Categories.jsx
+  2:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+C:\Users\prince\OneDrive\Desktop\UNIFOODS\unifoods-app\src\pages\Checkout.jsx
+  2:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+C:\Users\prince\OneDrive\Desktop\UNIFOODS\unifoods-app\src\pages\Explore.jsx
+   4:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       no-unused-vars
+  26:5   error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+  24 |
+  25 |   useEffect(() => {
+> 26 |     setLoading(true);
+     |     ^^^^^^^^^^ Avoid calling setState() directly within an effect
+  27 |     // Simulate loading for premium feel
+  28 |     setTimeout(() => {
+  29 |        setFoods(dishesData || []);  react-hooks/set-state-in-effect
+
+C:\Users\prince\OneDrive\Desktop\UNIFOODS\unifoods-app\src\pages\Home.jsx
+  43:10  error  'filter' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u     no-unused-vars
+  43:26  error  'setFilter' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+  44:10  error  'loading' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u    no-unused-vars
+
+C:\Users\prince\OneDrive\Desktop\UNIFOODS\unifoods-app\src\pages\Login.jsx
+  2:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u                no-unused-vars
+  8:20  error  'setFormData' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+C:\Users\prince\OneDrive\Desktop\UNIFOODS\unifoods-app\src\pages\TrackOrder.jsx
+  2:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+Γ£û 19 problems (19 errors, 0 warnings)
+
